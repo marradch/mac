@@ -28,7 +28,7 @@ security:
         - { path: ^/api/topics-home/[^/]+$, roles: PUBLIC_ACCESS }
         - { path: ^/api/topics/[^/]+(?:/.*)?$, roles: PUBLIC_ACCESS }
         - { path: ^/api/decks/[^/]+$, roles: PUBLIC_ACCESS }
-        - { path: ^/api/question/[^/]+$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/interpreters/[^/]+/[^/]+$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

@@ -17,7 +17,7 @@ export function useIntelligentAnalisis() {
       loading.value = true
 
       intelligentAnalisisResult.value = await $fetch<Record<string, any>>(
-        `/${endpoint}/${locale.value}`,
+        `/interpreters/${endpoint}/${locale.value}`,
         {
           baseURL: config.public.apiBase,
           method: 'POST',

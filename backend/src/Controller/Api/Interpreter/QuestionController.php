@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Api;
+namespace App\Controller\Api\Interpreter;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use App\AI\Service\Interpreter\QuestionToCardInterpreterService;
@@ -16,7 +16,7 @@ final class QuestionController extends AbstractController {
         private readonly QuestionToCardInterpreterService $questionToCardService,
     ) {}
 
-    #[Route('/api/question/{locale}', 'question_to_card', methods: ['POST'])]
+    #[Route('/api/interpreters/question/{locale}', 'question_to_card', methods: ['POST'])]
     public function list(string $locale, #[MapRequestPayload] QuestionDTO $questionDTO): JsonResponse
     {
         $result = $this->questionToCardService->interpret(

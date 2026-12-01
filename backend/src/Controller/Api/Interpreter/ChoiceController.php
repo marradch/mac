@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Api;
+namespace App\Controller\Api\Interpreter;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -16,7 +16,7 @@ final class ChoiceController extends AbstractController
         private readonly ChoiceInterpreterService $service,
     ) {}
 
-    #[Route('/api/choice/{locale}', 'choice', methods: ['POST'])]
+    #[Route('/api/interpreters/choice/{locale}', 'choice', methods: ['POST'])]
     public function interpret(string $locale, #[MapRequestPayload] ChoiceDTO $dto): JsonResponse
     {
         $result = $this->service->interpret($locale, $dto);

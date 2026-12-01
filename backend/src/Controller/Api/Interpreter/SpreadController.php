@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Api;
+namespace App\Controller\Api\Interpreter;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -16,7 +16,7 @@ final class SpreadController extends AbstractController
         readonly private SpreadInterpreterService $service,
     ) {}
 
-    #[Route('/api/spread/{locale}', 'spread', methods: ['POST'])]
+    #[Route('/api/interpreters/spread/{locale}', 'spread', methods: ['POST'])]
     public function interpret(string $locale, #[MapRequestPayload] SpreadDTO $dto): JsonResponse
     {
         $result = $this->service->interpret($locale, $dto);

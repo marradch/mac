@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Api;
+namespace App\Controller\Api\Interpreter;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -17,7 +17,7 @@ final class TimeSpreadController extends AbstractController
         private readonly TimeSpreadInterpreterService $service
     ) {}
 
-    #[Route('/api/time-spread/{locale}', 'time_spread', methods: ['POST'])]
+    #[Route('/api/interpreters/time-spread/{locale}', 'time_spread', methods: ['POST'])]
     public function interpret(string $locale, #[MapRequestPayload] TimeSpreadDTO $timeSpreadDTO): JsonResponse
     {
         $result = $this->service->interpret($locale, $timeSpreadDTO);
