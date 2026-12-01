@@ -46,13 +46,18 @@
             {{ passwordError }}
           </p>
         </div>
+
+        <p v-if="serverError" class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          {{ serverError }}
+        </p>
       </div>
 
       <button
         type="submit"
-        class="mt-6 w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
+        :disabled="isSubmitting"
+        class="mt-6 w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {{ $t('auth.login.submit') }}
+        {{ isSubmitting ? $t('auth.login.submitting') : $t('auth.login.submit') }}
       </button>
 
       <div class="mt-4 text-center text-sm">
@@ -73,6 +78,8 @@
 import { ref, watch } from 'vue'
 import { useField, useForm } from 'vee-validate'
 import * as yup from 'yup'
+import type { AuthResponse } from '~/types/Auth'
+import { useAuth } from '~/composables/useAuth'
 
 const props = defineProps<{
   open: boolean
@@ -87,13 +94,15 @@ const emit = defineEmits<{
 }>()
 
 const isSubmitted = ref(false)
+const isSubmitting = ref(false)
+const serverError = ref('')
 
 const schema = yup.object({
   email: yup.string().required(t('auth.general.errors.emailRequired')).email(t('auth.general.errors.emailInvalid')),
   password: yup.string().required(t('auth.general.errors.passwordRequired')).min(8, t('auth.general.errors.passwordMin')),
 })
 
-const { resetForm, validate } = useForm({
+const { resetForm, validate, setErrors } = useForm({
   validationSchema: schema,
   validateOnMount: false,
   initialValues: {
@@ -105,8 +114,13 @@ const { resetForm, validate } = useForm({
 const { value: email, errorMessage: emailError } = useField<string>('email')
 const { value: password, errorMessage: passwordError } = useField<string>('password')
 
+const config = useRuntimeConfig()
+const { setAuth } = useAuth()
+
 const resetLoginForm = () => {
   isSubmitted.value = false
+  isSubmitting.value = false
+  serverError.value = ''
 
   resetForm({
     values: {
@@ -120,6 +134,7 @@ const onSubmit = async (event: Event) => {
   event.preventDefault()
 
   isSubmitted.value = true
+  serverError.value = ''
 
   const result = await validate()
 
@@ -127,10 +142,50 @@ const onSubmit = async (event: Event) => {
     return
   }
 
-  emit('submit', {
-    email: email.value,
-    password: password.value,
-  })
+  isSubmitting.value = true
+
+  try {
+    const response = await $fetch<AuthResponse>('/auth/login', {
+      baseURL: config.public.apiBase,
+      method: 'POST',
+      body: {
+        email: email.value,
+        password: password.value,
+      },
+    })
+
+    setAuth(response)
+    emit('close')
+
+    await navigateTo(response.hasSubscription === true ? '/user/dashboard' : '/user/payment')
+  } catch (error: unknown) {
+    const fetchError = error as {
+      statusCode?: number
+      data?: {
+        errors?: Record<string, string>
+        type?: string
+        message?: string
+      }
+    }
+
+    if (fetchError.statusCode === 422 && fetchError.data?.errors) {
+      setErrors(fetchError.data.errors)
+    } else if (fetchError.statusCode === 401) {
+      setErrors({
+        password: t('auth.general.errors.loginFailed'),
+      })
+    } else if (fetchError.statusCode === 400 && fetchError.data?.type === 'user_email_not_verified') {
+      setErrors({
+        email: t('auth.general.errors.emailNotVerified'),
+      })
+    } else if (fetchError.statusCode === 400) {
+      serverError.value = fetchError.data?.message || t('auth.general.errors.loginFailed')
+    } else {
+      serverError.value = t('auth.general.errors.loginFailed')
+    }
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 watch(

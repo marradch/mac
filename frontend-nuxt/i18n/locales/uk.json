@@ -187,11 +187,14 @@
         "emailRequired": "Email обов'язковий",
         "emailInvalid": "Введіть коректний email",
         "passwordRequired": "Пароль обов'язковий",
-        "passwordMin": "Мінімум 8 символів"
+        "passwordMin": "Мінімум 8 символів",
+        "loginFailed": "Email або пароль неправильні",
+        "emailNotVerified": "Підтвердьте email перед входом"
       }
     },
     "login": {
       "submit": "Увійти",
+      "submitting": "Входимо...",
       "noAccount": "Немає аккаунта?",
       "registerLink": "Зареєструватися"
     },
@@ -219,7 +222,7 @@
         "nameMin": "Мінімум 2 символи",
         "confirmRequired": "Підтвердження пароля обов'язкове",
         "confirmMismatch": "Паролі не співпадають",
-        "emailAlreadyExists": "Користувач із таким email уже існує"
+        "emailAlreadyExists": "Користувач із таким email вже існує"
       }
     }
   }

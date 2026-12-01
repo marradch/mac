@@ -187,11 +187,14 @@
         "emailRequired": "Email is required",
         "emailInvalid": "Enter a valid email",
         "passwordRequired": "Password is required",
-        "passwordMin": "Min 8 characters"
+        "passwordMin": "Min 8 characters",
+        "loginFailed": "Email or password is incorrect",
+        "emailNotVerified": "Please verify your email before logging in"
       }
     },
     "login": {
       "submit": "Login",
+      "submitting": "Logging in...",
       "noAccount": "No account?",
       "registerLink": "Register"
     },

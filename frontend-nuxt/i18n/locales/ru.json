@@ -187,11 +187,14 @@
         "emailRequired": "Email обязателен",
         "emailInvalid": "Введите корректный email",
         "passwordRequired": "Пароль обязателен",
-        "passwordMin": "Минимум 8 символов"
+        "passwordMin": "Минимум 8 символов",
+        "loginFailed": "Email или пароль указаны неверно",
+        "emailNotVerified": "Подтвердите email перед входом"
       }
     },
     "login": {
       "submit": "Войти",
+      "submitting": "Входим...",
       "noAccount": "Нет аккаунта?",
       "registerLink": "Зарегистрироваться"
     },

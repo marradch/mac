@@ -9,7 +9,6 @@ use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -61,7 +60,7 @@ final class AuthService
         }
 
         if (!$user->isEmailVerified()) {
-            throw new BadRequestHttpException('Please verify your email first.');
+            throw new UserEmailNotVerifiedException();
         }
 
         $hasSubscription = $this->hasActiveSubscription($user);
