@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use App\Exception\UserAlreadyExistsException;
+use App\Exception\Auth\{UserAlreadyExistsException, UserEmailNotVerifiedException};
 
 final class AuthService
 {

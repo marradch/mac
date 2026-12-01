@@ -60,23 +60,12 @@ class ApiExceptionSubscriber implements EventSubscriberInterface
                 'retry_after' => $exception->getRetryAfterSeconds(),
             ], $exception->getStatusCode());
             $event->setResponse($response);
-        } else if ($exception instanceof NotFoundHttpException) {
+        } else {
             $response = new JsonResponse([
                 'status' => 'error',
-                'type' => 'not_found',
-                'message' => 'Not found',
-            ], 404);
-            $event->setResponse($response);
-        } else if ($exception instanceof BadRequestHttpException) {
-            $response = new JsonResponse([
-                'status' => 'error',
-                'message' => $exception->getMessage(),
-            ], 404);
-            $event->setResponse($response);
-        } else  {
-            $response = new JsonResponse([
-                'status' => 'error',
-                'type' => $exception->getErrorCode(),
+                'type' => method_exists($exception, 'getErrorCode')
+                    ? ($exception->getErrorCode() ?? '')
+                    : '',
                 'message' => $exception->getMessage(),
             ], $exception->getStatusCode());
             $event->setResponse($response);
