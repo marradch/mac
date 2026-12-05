@@ -73,7 +73,7 @@ final class AuthService
         );
     }
 
-    private function hasActiveSubscription(User $user): bool
+    public function hasActiveSubscription(User $user): bool
     {
         $expiresAt = $user->getSubscriptionExpiresAt();
 

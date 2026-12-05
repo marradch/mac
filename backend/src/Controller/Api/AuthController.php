@@ -10,6 +10,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\User;
+use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 final class AuthController extends AbstractController
 {
@@ -33,5 +35,19 @@ final class AuthController extends AbstractController
         $loginOutputDTO = $this->authService->login($dto);
 
         return $this->json($loginOutputDTO, 200);
+    }
+
+    #[Route('/api/auth/subscription', 'api_auth_subscription', methods: ['GET'])]
+    public function subscription(): JsonResponse
+    {
+        $user = $this->getUser();
+
+        if (!$user instanceof User) {
+            throw new UnauthorizedHttpException('Bearer', 'Authentication required');
+        }
+
+        return $this->json([
+            'hasSubscription' => $this->authService->hasActiveSubscription($user)
+        ]);
     }
 }
