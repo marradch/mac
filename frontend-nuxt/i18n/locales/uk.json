@@ -5,7 +5,14 @@
     "about": "Про нас",
     "contacts": "Контакти",
     "login": "Увійти",
-    "register": "Реєстрація"
+    "register": "Реєстрація",
+    "account": "Кабінет користувача",
+    "dashboard": "Панель користувача",
+    "payment": "Оплата",
+    "logout": "Вийти",
+    "logoutPlaceholder": "Вихід з акаунта ще не реалізовано",
+    "subscriptionActive": "Підписка активна",
+    "subscriptionInactive": "Підписка не активна"
   },
   "footer": {
     "legal": "Правова інформація",

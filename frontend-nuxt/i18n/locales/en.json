@@ -5,7 +5,14 @@
     "about": "About",
     "contacts": "Contacts",
     "login": "Login",
-    "register": "Register"
+    "register": "Register",
+    "account": "User account",
+    "dashboard": "Dashboard",
+    "payment": "Payment",
+    "logout": "Log out",
+    "logoutPlaceholder": "Logout is not implemented yet",
+    "subscriptionActive": "Subscription active",
+    "subscriptionInactive": "Subscription inactive"
   },
   "footer": {
     "legal": "Legal information",
