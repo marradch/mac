@@ -231,7 +231,7 @@
 import UserIcon from '~/assets/icons/user.svg'
 
 const { t, locale, locales, setLocale } = useI18n()
-const { initAuth, userName, isAuthenticated } = useAuth()
+const { initAuth, logout, userName, isAuthenticated } = useAuth()
 const { hasSubscription } = useSubscription()
 
 type LocaleCode = 'en' | 'uk' | 'ru'
@@ -262,10 +262,10 @@ const handleLoginSubmit = (payload: { email: string; password: string }) => {
   isLoginModalOpen.value = false
 }
 
-const handleLogout = () => {
+const handleLogout = async () => {
   accountMenuOpen.value = false
   mobileOpen.value = false
-  window.alert(t('header.logoutPlaceholder'))
+  await logout()
 }
 
 const handleClickOutside = (event: MouseEvent) => {

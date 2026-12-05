@@ -80,7 +80,19 @@ export const useAuth = () => {
     const logout = async (): Promise<void> => {
         clearAuth()
 
-        await navigateTo('/login')
+        if (!import.meta.client) {
+            return
+        }
+
+        const route = useRoute()
+        const isUserRoute = /^\/(?:[^/]+\/)?user(?:\/|$)/.test(route.path)
+
+        if (isUserRoute) {
+            window.location.assign('/')
+            return
+        }
+
+        window.location.reload()
     }
 
     return {
