@@ -132,7 +132,7 @@
                   @click="accountMenuOpen = false"
                   class="block px-4 py-3 hover:bg-primary-hover"
                 >
-                  {{ hasSubscription ? t('header.dashboard') : t('header.payment') }}
+                  {{ hasSubscription ? t('header.account') : t('header.payment') }}
                 </NuxtLink>
                 <button
                   type="button"
@@ -188,7 +188,7 @@
               @click="mobileOpen = false"
               class="block p-4 text-white hover:bg-primary-hover"
             >
-              {{ hasSubscription ? t('header.dashboard') : t('header.payment') }}
+              {{ hasSubscription ? t('header.account') : t('header.payment') }}
             </NuxtLink>
             <button
               type="button"
