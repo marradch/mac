@@ -52,9 +52,14 @@
           <!-- RIGHT SIDE -->
           <div class="flex items-center">
             <!-- LANG -->
-            <div class="relative">
+            <div
+              class="relative"
+              @mouseenter="localesOpen = true"
+              @mouseleave="localesOpen = false"
+            >
               <button
-                  @click.stop="localesOpen = !localesOpen"
+                  ref="localesButtonRef"
+                  @click.stop="localesOpen = true"
                   class="p-5 text-white hover:bg-primary-hover"
               >
                 {{ currentLocale.toUpperCase() }} ▾
@@ -86,12 +91,12 @@
               {{ t('header.login') }}
             </button>
 
-            <div v-else class="relative">
+            <div v-else class="relative" @mouseenter="accountMenuOpen = true" @mouseleave="accountMenuOpen = false">
               <div class="flex h-full items-center text-white">
                 <button
                   ref="accountButtonRef"
                   type="button"
-                  @click.stop="accountMenuOpen = !accountMenuOpen"
+                  @click.stop="accountMenuOpen = true"
                   class="flex h-full items-center px-3 hover:bg-primary-hover"
                   :aria-label="t('header.account')"
                 >
@@ -243,6 +248,7 @@ const isRegModalOpen = ref<boolean>(false)
 const isLoginModalOpen = ref<boolean>(false)
 
 const localesMenuRef = ref<HTMLElement | null>(null)
+const localesButtonRef = ref<HTMLElement | null>(null)
 const accountMenuRef = ref<HTMLElement | null>(null)
 const mobileMenuRef = ref<HTMLElement | null>(null)
 
@@ -277,10 +283,6 @@ const handleClickOutside = (event: MouseEvent) => {
     return
   }
 
-  if (localesMenuRef.value && !localesMenuRef.value.contains(target)) {
-    localesOpen.value = false
-  }
-
   if (
     mobileMenuRef.value &&
     !mobileMenuRef.value.contains(target) &&
@@ -296,6 +298,15 @@ const handleClickOutside = (event: MouseEvent) => {
     !accountButtonRef.value?.contains(target)
   ) {
     accountMenuOpen.value = false
+  }
+
+  if (
+    localesOpen.value &&
+    localesMenuRef.value &&
+    !localesMenuRef.value.contains(target) &&
+    !localesButtonRef.value?.contains(target)
+  ) {
+    localesOpen.value = false
   }
 }
 
