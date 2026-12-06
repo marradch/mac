@@ -265,7 +265,7 @@ const handleLoginSubmit = (payload: { email: string; password: string }) => {
 const handleLogout = async () => {
   accountMenuOpen.value = false
   mobileOpen.value = false
-  await logout()
+  logout()
 }
 
 const handleClickOutside = (event: MouseEvent) => {

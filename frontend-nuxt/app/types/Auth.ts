@@ -8,3 +8,7 @@ export interface AuthSession {
     token: string
     name: string
 }
+
+export interface SubscriptionResponse {
+  hasSubscription: boolean
+}

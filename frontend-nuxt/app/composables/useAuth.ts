@@ -8,6 +8,28 @@ export const useAuth = () => {
         () => null
     )
 
+    const isJwtExpired = (token: string): boolean => {
+        try {
+            const payloadPart = token.split('.')[1]
+
+            if (!payloadPart) {
+            return true
+            }
+
+            const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/')
+            const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=')
+            const payload = JSON.parse(atob(padded)) as { exp?: number }
+
+            if (typeof payload.exp !== 'number') {
+            return true
+            }
+
+            return payload.exp * 1000 <= Date.now()
+        } catch {
+            return true
+        }
+    }
+
     // Получаем данные из sessionStorage.
     const initAuth = (): AuthSession | null => {
         if (!import.meta.client) {
@@ -71,14 +93,10 @@ export const useAuth = () => {
         () => !!authSession.value?.token
     )
 
-    // Проверяем наличие подписки.
-    /*const hasSubscription = computed(
-        () => authSession.value?.hasSubscription ?? false
-    )*/
-
     // Выход из аккаунта.
-    const logout = async (): Promise<void> => {
+    const logout = (): void => {
         clearAuth()
+        useSubscription().clearSubscription()
 
         if (!import.meta.client) {
             return
@@ -96,6 +114,7 @@ export const useAuth = () => {
     }
 
     return {
+        isJwtExpired,
         authSession,
         userName,
         isAuthenticated,

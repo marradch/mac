@@ -1,6 +1,4 @@
-interface SubscriptionResponse {
-  hasSubscription: boolean
-}
+import type { SubscriptionResponse } from '~/types/Auth'
 
 export const useSubscription = () => {
   const hasSubscription = useState<boolean>('has-subscription', () => false)
