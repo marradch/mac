@@ -63,7 +63,7 @@
               <div
                   v-if="localesOpen"
                   class="absolute right-0 bg-primary text-white shadow-lg"
-                  ref="dropdownRef"
+                  ref="localesMenuRef"
               >
                 <button
                     v-for="locale in locales"
@@ -89,7 +89,7 @@
             <div v-else class="relative">
               <div class="flex h-full items-center text-white">
                 <button
-                  ref="accountTriggerRef"
+                  ref="accountButtonRef"
                   type="button"
                   @click.stop="accountMenuOpen = !accountMenuOpen"
                   class="flex h-full items-center px-3 hover:bg-primary-hover"
@@ -241,13 +241,15 @@ const accountMenuOpen = ref<boolean>(false)
 const mobileOpen = ref<boolean>(false)
 const isRegModalOpen = ref<boolean>(false)
 const isLoginModalOpen = ref<boolean>(false)
-const dropdownRef = ref<HTMLElement | null>(null)
-const accountMenuRef = ref<HTMLElement | null>(null)
-const accountTriggerRef = ref<HTMLElement | null>(null)
-const currentLocale = locale
 
+const localesMenuRef = ref<HTMLElement | null>(null)
+const accountMenuRef = ref<HTMLElement | null>(null)
 const mobileMenuRef = ref<HTMLElement | null>(null)
+
+const accountButtonRef = ref<HTMLElement | null>(null)
 const mobileButtonRef = ref<HTMLElement | null>(null)
+
+const currentLocale = locale
 
 const accountPage = computed(() =>
   hasSubscription.value ? '/user/dashboard' : '/user/payment'
@@ -275,7 +277,7 @@ const handleClickOutside = (event: MouseEvent) => {
     return
   }
 
-  if (dropdownRef.value && !dropdownRef.value.contains(target)) {
+  if (localesMenuRef.value && !localesMenuRef.value.contains(target)) {
     localesOpen.value = false
   }
 
@@ -291,7 +293,7 @@ const handleClickOutside = (event: MouseEvent) => {
     accountMenuOpen.value &&
     accountMenuRef.value &&
     !accountMenuRef.value.contains(target) &&
-    !accountTriggerRef.value?.contains(target)
+    !accountButtonRef.value?.contains(target)
   ) {
     accountMenuOpen.value = false
   }
