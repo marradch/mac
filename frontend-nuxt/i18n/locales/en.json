@@ -204,6 +204,23 @@
       "noAccount": "No account?",
       "registerLink": "Register"
     },
+    "verifyEmail": {
+      "title": "Email verification",
+      "description": "Please wait while we verify your email address.",
+      "verifying": "Verifying your email...",
+      "resend": "Send again",
+      "resending": "Sending...",
+      "errors": {
+        "tokenMissing": "The verification link is missing a token.",
+        "tokenInvalid": "The verification link is invalid.",
+        "tokenExpired": "The verification link has expired.",
+        "alreadyVerified": "This email address has already been verified.",
+        "requestFailed": "We could not verify your email. Please try again later."
+      },
+      "messages": {
+        "resent": "A new verification link has been sent to your email."
+      }
+    },
     "register": {
       "name": "Name",
       "confirmPassword": "Confirm password",
@@ -214,11 +231,12 @@
       "success": {
         "greeting": "Welcome, {name}!",
         "subtitle": "You have almost completed registration",
-        "confirmation": "We sent a confirmation email to ",
-        "confirmationSuffix": ".",
+        "confirmation": "We sent an email to ",
+        "confirmationSuffix": " for it's confirmation.",
         "instructions": "Open the email and follow the instructions.",
         "noEmail": "Didn't receive the email?",
-        "resend": "Send again"
+        "resend": "Send again",
+        "resending": "Sending..."
       },
       "errors": {
         "nameRequired": "Name is required",

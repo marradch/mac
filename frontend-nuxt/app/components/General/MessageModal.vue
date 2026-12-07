@@ -2,7 +2,7 @@
     <GeneralBaseModal
         :open="!!modalMessage"
         :bg-class="backgroundClass"
-        :widthClass="'sm:max-w-[600px]'"
+        :widthClass="widthClass || 'sm:max-w-[600px]'"
         @close="$emit('close')"
     >
         <template #header>
@@ -33,7 +33,8 @@
 
 <script setup lang="ts">
 const props = defineProps<{
-    modalMessage: ModalMessage | null
+    modalMessage: ModalMessage | null,
+    widthClass?: string
 }>()
 
 defineEmits<{

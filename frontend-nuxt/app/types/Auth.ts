@@ -12,3 +12,8 @@ export interface AuthSession {
 export interface SubscriptionResponse {
   hasSubscription: boolean
 }
+
+export interface VerifyEmailResponse {
+  token: string
+  name: string
+}
