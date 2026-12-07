@@ -5,6 +5,7 @@ namespace App\Service;
 use App\DTO\Input\LoginUserDTO;
 use App\DTO\Input\RegisterUserDTO;
 use App\DTO\Output\LoginUserOutputDTO;
+use App\DTO\Output\VerifyEmailOutputDTO;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -12,7 +13,14 @@ use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use App\Exception\Auth\{UserAlreadyExistsException, UserEmailNotVerifiedException};
+use App\Exception\Auth\{
+    UserAlreadyExistsException,
+    UserEmailAlreadyVerifiedException,
+    UserEmailNotVerifiedException,
+    VerificationTokenExpiredException,
+    VerificationTokenInvalidException,
+    VerificationTokenMissingException,
+};
 
 final class AuthService
 {
@@ -82,5 +90,39 @@ final class AuthService
         }
 
         return $expiresAt > new \DateTimeImmutable();
+    }
+
+    public function verifyEmail(?string $token): VerifyEmailOutputDTO
+    {
+        if ($token === null || trim($token) === '') {
+            throw new VerificationTokenMissingException();
+        }
+
+        $user = $this->userRepository->findOneBy([
+            'verificationToken' => trim($token),
+        ]);
+
+        if ($user === null) {
+            throw new VerificationTokenInvalidException();
+        }
+
+        if ($user->isEmailVerified()) {
+            throw new UserEmailAlreadyVerifiedException();
+        }
+
+        $expiresAt = $user->getVerificationTokenExpiresAt();
+
+        if ($expiresAt === null || $expiresAt <= new \DateTimeImmutable()) {
+            throw new VerificationTokenExpiredException();
+        }
+
+        $user->setIsEmailVerified(true);
+
+        $this->entityManager->flush();
+
+        return new VerifyEmailOutputDTO(
+            $this->jwtManager->create($user),
+            $user->getName() ?? '',
+        );
     }
 }

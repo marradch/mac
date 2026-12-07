@@ -8,6 +8,7 @@ use App\DTO\Output\LoginUserOutputDTO;
 use App\Service\AuthService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\User;
@@ -49,5 +50,17 @@ final class AuthController extends AbstractController
         return $this->json([
             'hasSubscription' => $this->authService->hasActiveSubscription($user)
         ]);
+    }
+
+    #[Route('/api/auth/verify-email', 'api_auth_verify_email', methods: ['POST'])]
+    public function verifyEmail(Request $request): JsonResponse
+    {
+        $token = $request->query->get('token');
+
+        $outputDTO = $this->authService->verifyEmail(
+            is_string($token) ? $token : null
+        );
+
+        return $this->json($outputDTO, 200);
     }
 }
