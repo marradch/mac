@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBase: '',
-      defaultDeckSlug: 'nature-reflections'
+      defaultDeckSlug: 'karpatian-spirit'
     }
   },
   // Глобально подключаем шрифт через Google Fonts
