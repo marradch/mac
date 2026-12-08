@@ -30,7 +30,7 @@
         >
           <!-- Close button -->
           <button
-              class="text-4xl lg:text-2xl absolute right-2 lg:right-4 top-[60px] lg:top-4 text-gray-500 hover:text-black"
+              class="text-4xl sm:text-2xl absolute right-2 lg:right-4 top-[60px] sm:top-2 lg:top-4 text-gray-500 hover:text-black"
               @click="$emit('close')"
           >
             ✕
